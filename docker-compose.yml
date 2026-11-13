@@ -34,6 +34,7 @@ services:
     environment:
       - DATABASE_URL=postgresql://postgres:Aastha%401810@host.docker.internal:5432/smartserve
       - ENVIRONMENT=dev
+      - ALLOW_SQLITE_FALLBACK=true
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - KAFKA_ENABLED=false
       - JWT_SECRET_KEY=SmartServeSuperSecretKey2026SecureJwt32Chars!
@@ -41,6 +42,8 @@ services:
       - ACCESS_TOKEN_EXPIRE_MINUTES=1440
       - FRONTEND_URL=http://172.20.10.2:5174
       - EMAIL_BACKEND=memory
+    volumes:
+      - ./backend/smartserve_dev.db:/app/smartserve_dev.db
     extra_hosts:
       - "host.docker.internal:host-gateway"
     healthcheck:
