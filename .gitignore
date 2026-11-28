@@ -83,12 +83,36 @@ backend/backups/*.sql
 !backend/scripts/*.py
 
 # Screenshots & visual test captures
-*.png
 *.webp
-/VIDEOS/
 *.mp4
 !**/public/videos/*.mp4
 docker_inspect.json
+
+# Local-only report artifacts (too large / temp)
+report_backups/
+report_artifacts/
+backups/
+scratch/
+VIDEOS/
+
+# Word temp files
+~$*.docx
+~$*.xlsx
+~WRL*.tmp
+
+# Root-level editor / local config (not project files)
+opencode.json
+package.json
+package-lock.json
+
+# Upload runtime dirs (populated at runtime, never commit)
+customer_uploads/
+evidence_uploads/
+
+# Large binary duplicates — keep only the canonical copy in docs/reports/final/
+"SmartServe_Final_Minor_Project_Report - Copy.docx"
+"SmartServe_Final_Minor_Project_Report (1).docx"
+"Minor Project report_Template.docx"
 
 # Ad-hoc test, scraper, and local verification scripts
 capture_*.js

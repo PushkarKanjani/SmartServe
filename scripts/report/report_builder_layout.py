@@ -48,44 +48,56 @@ def add_h(doc, text, level):
         p.paragraph_format.space_before = Pt(20)
         p.paragraph_format.space_after = Pt(8)
         run.font.size = Pt(16)
-        run.font.color.rgb = RGBColor(0, 51, 102) # PDEU Blue
+        run.font.color.rgb = RGBColor(0, 0, 0)
     elif level == 2:
         p.paragraph_format.space_before = Pt(14)
         p.paragraph_format.space_after = Pt(6)
         run.font.size = Pt(13.5)
-        run.font.color.rgb = RGBColor(26, 48, 38) # Dark Forest Green
+        run.font.color.rgb = RGBColor(0, 0, 0)
     elif level == 3:
         p.paragraph_format.space_before = Pt(10)
         p.paragraph_format.space_after = Pt(4)
         run.font.size = Pt(12)
-        run.font.color.rgb = RGBColor(50, 50, 50)
+        run.font.color.rgb = RGBColor(0, 0, 0)
     return p
 
 def add_p(doc, text, bold_prefix="", italic_prefix=""):
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    p.paragraph_format.line_spacing = 1.15
-    p.paragraph_format.space_after = Pt(6)
-    
-    if bold_prefix:
-        r_b = p.add_run(bold_prefix)
-        r_b.font.name = 'Times New Roman'
-        r_b.font.size = Pt(12)
-        r_b.bold = True
-        r_b.font.color.rgb = RGBColor(20, 20, 20)
-        
-    if italic_prefix:
-        r_i = p.add_run(italic_prefix)
-        r_i.font.name = 'Times New Roman'
-        r_i.font.size = Pt(12)
-        r_i.italic = True
-        r_i.font.color.rgb = RGBColor(60, 60, 60)
-        
-    r = p.add_run(text)
-    r.font.name = 'Times New Roman'
-    r.font.size = Pt(12)
-    r.font.color.rgb = RGBColor(40, 40, 40)
-    return p
+    chunks = text.split("\n\n")
+    first_p = None
+    for idx, chunk in enumerate(chunks):
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.line_spacing = 1.15
+        p.paragraph_format.space_after = Pt(6)
+        if idx == 0:
+            first_p = p
+            if bold_prefix:
+                r_b = p.add_run(bold_prefix)
+                r_b.font.name = 'Times New Roman'
+                r_b.font.size = Pt(12)
+                r_b.bold = True
+                r_b.font.color.rgb = RGBColor(20, 20, 20)
+                
+            if italic_prefix:
+                r_i = p.add_run(italic_prefix)
+                r_i.font.name = 'Times New Roman'
+                r_i.font.size = Pt(12)
+                r_i.italic = True
+                r_i.font.color.rgb = RGBColor(60, 60, 60)
+                
+        # Split any single newlines into separate lines without soft-breaks if needed
+        sub_lines = chunk.split("\n")
+        for s_idx, s_line in enumerate(sub_lines):
+            if s_idx > 0:
+                p = doc.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                p.paragraph_format.line_spacing = 1.15
+                p.paragraph_format.space_after = Pt(6)
+            r = p.add_run(s_line)
+            r.font.name = 'Times New Roman'
+            r.font.size = Pt(12)
+            r.font.color.rgb = RGBColor(40, 40, 40)
+    return first_p
 
 def add_bullet(doc, title, text):
     p = doc.add_paragraph()
@@ -98,18 +110,18 @@ def add_bullet(doc, title, text):
     r_sym.font.name = 'Times New Roman'
     r_sym.font.size = Pt(12)
     r_sym.bold = True
-    r_sym.font.color.rgb = RGBColor(0, 51, 102)
+    r_sym.font.color.rgb = RGBColor(0, 0, 0)
     
     r_t = p.add_run(title + ": ")
     r_t.font.name = 'Times New Roman'
     r_t.font.size = Pt(12)
     r_t.bold = True
-    r_t.font.color.rgb = RGBColor(20, 20, 20)
+    r_t.font.color.rgb = RGBColor(0, 0, 0)
     
     r_b = p.add_run(text)
     r_b.font.name = 'Times New Roman'
     r_b.font.size = Pt(12)
-    r_b.font.color.rgb = RGBColor(40, 40, 40)
+    r_b.font.color.rgb = RGBColor(0, 0, 0)
     return p
 
 def add_fig_caption(doc, text):
@@ -121,7 +133,7 @@ def add_fig_caption(doc, text):
     r.font.name = 'Times New Roman'
     r.font.size = Pt(10.5)
     r.bold = True
-    r.font.color.rgb = RGBColor(70, 70, 70)
+    r.font.color.rgb = RGBColor(0, 0, 0)
     return p
 
 def add_table_caption(doc, text):
@@ -133,7 +145,7 @@ def add_table_caption(doc, text):
     r.font.name = 'Times New Roman'
     r.font.size = Pt(11)
     r.bold = True
-    r.font.color.rgb = RGBColor(0, 51, 102)
+    r.font.color.rgb = RGBColor(0, 0, 0)
     return p
 
 def add_single_image(doc, img_path, width_inches=6.0, caption=""):
